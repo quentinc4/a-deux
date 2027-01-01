@@ -48,7 +48,7 @@ async function lancer() {
   $('reprise').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
-      const d = Object.entries(JSON.parse(await f.text())).filter(([p, v]) => /^(profils|repas|plan|courses|seances)\/[\w-]+$/.test(p) && v && typeof v === 'object');
+      const d = Object.entries(JSON.parse(await f.text())).filter(([p, v]) => /^(profils|repas|plan|courses|seances|running)\/[\w-]+$/.test(p) && v && typeof v === 'object');
       for (const [p, v] of d) await F.setDoc(F.doc(fs, p), v);
       $('repriseT').textContent = d.length + ' éléments repris.';
     } catch (x) { console.error(x); $('repriseT').textContent = "Ce fichier n'a pas pu être repris."; }
