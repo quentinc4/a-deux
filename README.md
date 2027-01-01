@@ -1,4 +1,4 @@
-# À deux
+# BayaFit
 
 Repas, recettes, courses et séances de sport, pour deux personnes.
 
