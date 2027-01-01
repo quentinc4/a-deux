@@ -53,6 +53,7 @@ header{background:var(--wine);color:#fff;padding-block:calc(18px + env(safe-area
 <div class="tot"><p><span class="num" id="tp">0 g</span><span id="tpl">protéines</span></p><p><span class="num" id="tk">0</span><span id="tkl">kcal</span></p></div>
 <div id="sport" hidden><button data-sp="muscu">Muscu</button><button data-sp="run">Running</button></div><div id="piste" class="piste" hidden></div>
 </div></header>
+<div id="maj" hidden class="w" style="padding-top:12px"><button class="go" id="majB" style="width:100%">Nouvelle version : mettre à jour</button></div>
 <div id="state" hidden role="status"><p class="w" id="stateT">Connexion à vos données…</p></div>
 <main class="w">
 
@@ -515,14 +516,23 @@ function connect(base){
  sub('n',db.collection('running').orderBy('at','desc').limit(500),a=>{N=a;if(course?.fin)fin()});
  sub('s',db.collection('seances').orderBy('at','desc').limit(500),a=>S=a);
 }
+// Mise à jour : version.json est relu sans cache à l'ouverture ; à chaque envoi, changer les deux numéros.
+const VERSION='2027-01-01-3';let vu=0;
+async function maj(debut){
+ if(Date.now()-vu<6e4)return;vu=Date.now();
+ try{const v=(await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()).version;if(!v||v===VERSION||!/^[\w-]+$/.test(v))return;
+  const go=()=>location.replace('./?v='+v+'-'+Date.now());let deja=true;try{deja=sessionStorage.getItem('maj')===v;sessionStorage.setItem('maj',v)}catch{}
+  const libre=!course&&!document.querySelector('dialog[open]')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!FIELDS.some(i=>/^(mN|sN|cN)$/.test(i)&&$(i).value);
+  if(debut&&!deja&&libre)go();else{$('maj').hidden=false;$('majB').onclick=go}}catch(e){console.warn(e)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)maj(true)});
 function start(s){s=s||{};try{who=localStorage.getItem('duo-who')==='b'?'b':'a'}catch{}
  if(s.f){tab=V[s.tab]?s.tab:tab;who=s.who||who;off=n(s.off);edit=s.edit||null;dirty=!!s.dirty;FIELDS.forEach(i=>{if(s.f[i]!=null)$(i).value=s.f[i]})}
  else{const h=new Date().getHours();$('mS').value=h<11?'matin':h<15?'midi':h<18?'snack':'soir'}
  try{sport=localStorage.getItem('duo-sport')==='run'?'run':'muscu';const c=JSON.parse(localStorage.getItem('duo-course')||'null');if(c&&(c.fin||Date.now()-c.t0<108e5)&&PROG[Math.floor(c.i/3)])course=c}catch{}
- draw();montrer();window.brancher=connect}
+ draw();montrer();window.brancher=connect;maj(true)}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({tab,who,off,edit,dirty,f:Object.fromEntries(FIELDS.map(i=>[i,$(i).value]))}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
-<script type="module" src="donnees.js"></script></body></html>
+<script type="module" src="donnees.js?v=2027-01-01-3"></script></body></html>
