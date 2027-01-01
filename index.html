@@ -93,10 +93,10 @@ header{background:var(--wine);color:#fff;padding-block:calc(18px + env(safe-area
 </main></div></div>
 
 <style>
-nav{touch-action:none;position:fixed;inset:auto 12px max(12px,calc(env(safe-area-inset-bottom) - 6px));max-width:520px;margin:auto;background:var(--wine);border-radius:26px;box-shadow:0 10px 30px #3a0b2055}
+nav{touch-action:none;position:fixed;inset:auto 12px max(8px,calc(env(safe-area-inset-bottom) - 20px));max-width:520px;margin:auto;background:var(--wine);border-radius:26px;box-shadow:0 10px 30px #3a0b2055}
 nav div{display:flex;gap:2px;padding:6px}nav button{flex:1;padding:6px 0;background:none;font-size:13px;color:#ffd0cf;border-radius:20px}nav svg{display:block;margin:0 auto 1px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-pressed=true]{background:#fff;color:#5c0f31}
-#toast{position:fixed;bottom:calc(104px);left:16px;right:16px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}#toast button{background:none;text-decoration:underline}
+#toast{position:fixed;bottom:calc(82px + max(8px,env(safe-area-inset-bottom) - 20px));left:16px;right:16px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}#toast button{background:none;text-decoration:underline}
 dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(400px,92vw);padding:20px}dialog::backdrop{background:#000a}
 #recs{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 12px}
 .card{display:block;padding:0 0 14px;background:var(--card);text-align:left;font-weight:400;border-radius:24px;overflow:hidden;box-shadow:var(--sh)}.card svg{display:block;width:100%}.card>:not(svg){margin-inline:14px}#recs{grid-auto-rows:1fr;align-items:stretch}#recs .card{display:flex;flex-direction:column;justify-content:flex-start}#recs .card svg{flex:none}#recs .card b{flex:1}
